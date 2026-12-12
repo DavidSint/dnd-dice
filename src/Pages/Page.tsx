@@ -100,7 +100,7 @@ export default function Page(): ReactElement {
           zIndex: 0,
         };
 
-        const interval: NodeJS.Timeout = setInterval(() => {
+        const interval: ReturnType<typeof setInterval> = setInterval(() => {
           const timeLeft = animationEnd - Date.now();
 
           if (timeLeft <= 0) {
