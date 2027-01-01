@@ -24,24 +24,8 @@ function randomInRange(min: number, max: number) {
 function ProtocolStatusBanner(): ReactElement | null {
   const [status, setStatus] = useAtom(rollProtocolStatusAtom);
 
-  if (status.state === "idle") {
+  if (status.state !== "error") {
     return null;
-  }
-
-  if (status.state === "committing") {
-    return (
-      <div className="protocol-banner protocol-banner--info" data-testid="protocol-status" role="status">
-        Collecting peer commitments for {status.rollerName}&apos;s roll...
-      </div>
-    );
-  }
-
-  if (status.state === "revealing") {
-    return (
-      <div className="protocol-banner protocol-banner--info" data-testid="protocol-status" role="status">
-        Verifying reveals from {status.participantCount} peers...
-      </div>
-    );
   }
 
   return (

@@ -14,22 +14,25 @@
 }
 
 .protocol-banner {
+  position: fixed;
+  top: 6.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1.2rem;
-  padding: 0.6rem 1.4rem;
+  max-width: min(90vw, 60rem);
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.6rem 2rem rgba(0, 0, 0, 0.45);
   font-size: 1.35rem;
   color: variables.$color-light;
-  border-bottom: 1px solid variables.$color-tertiary;
-
-  &--info {
-    background-color: rgba(variables.$color-secondary, 0.25);
-  }
 
   &--error {
-    background-color: rgba(#b91c1c, 0.85);
-    border-bottom-color: #ef4444;
+    background-color: rgba(#b91c1c, 0.95);
+    border: 1px solid #ef4444;
   }
 
   &-dismiss {
@@ -40,5 +43,6 @@
     background: transparent;
     color: variables.$color-light;
     cursor: pointer;
+    white-space: nowrap;
   }
 }
