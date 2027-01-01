@@ -23,20 +23,13 @@ export default function LoadGamePage() {
     <>
       <Header rollHistory={[]} />
 
-      <div className="container">
-        <main className="main">
-          <div className="filterScroller">
-            <div className="filterScroller-container" />
-          </div>
+      <main className="workspace">
+        <section className="tray" aria-label="Dice tray">
           <div className="diceTotal" />
           <div className="diceGrid" />
-          <div className="main-footer" tabIndex={-1}>
-            <div className="dice" />
-            <div className="modifier" />
-            <div />
-          </div>
-        </main>
-      </div>
+        </section>
+        <section className="control-dock" aria-label="Dice controls" />
+      </main>
     </>
   );
 }

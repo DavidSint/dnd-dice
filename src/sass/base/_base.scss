@@ -9,18 +9,33 @@
 }
 
 html {
-  // This defines 1rem
-  font-size: 62.5%; // 1rem = 10px (10/16px = 62.5%)
-  font-weight: 600;
+  font-size: 62.5%;
+  font-weight: 500;
 }
 
 body {
   box-sizing: border-box;
-
-  background-color: variables.$color-light;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow: hidden;
 }
 
 ::selection {
-  background-color: variables.$color-secondary;
-  color: variables.$color-light;
+  background-color: var(--accent-muted);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -2,26 +2,41 @@
 
 .header {
   display: flex;
-  flex-flow: row nowrap;
-  justify-content: space-around;
-
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  width: auto;
+  gap: 0.8rem 1.6rem;
+  padding: 0.8rem clamp(1.2rem, 3vw, 2.4rem);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
 
-  margin: 0rem 0rem;
-  border-top: .1rem solid variables.$color-bg;
-  background-color: variables.$color-bg;
-  border-bottom: .3rem solid variables.$color-tertiary;
-  overflow-y: auto;
+  &-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
 
   &-logo {
-    display: inline-block;
-    height: 5rem;
+    display: block;
+    height: clamp(2.8rem, 2.4rem + 1vw, 3.6rem);
     width: auto;
+    flex-shrink: 0;
   }
 
   &-text {
-    margin-left: 2rem;
-    justify-self: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  &-leave-link {
+    text-decoration: none;
   }
 }

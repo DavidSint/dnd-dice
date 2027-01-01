@@ -1,36 +1,71 @@
 @use "../abstracts/variables";
 
-.container{
+.app-shell {
   display: grid;
-  grid-template-columns: minmax(2rem, 20vw) minmax(95vw, 1fr) minmax(2rem, 20vw);
-  grid-template-rows: minmax(max-content, 3rem) 1fr minmax(max-content, 3rem);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  width: 100dvw;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
 
-  justify-content: center;
-  align-content: center;
-
-  height: calc(100vh - 11rem);
-  }
-
-.main {
-  color: variables.$color-light;
-  grid-column: 2 / 3;
-  grid-row: 2 / 3;
-  background-color: variables.$color-bg;
-  box-shadow: 0 1rem 4rem variables.$color-dark;
-
+.workspace {
   display: grid;
-  grid-template-rows: 1rem minmax(0, 1fr) minmax(2rem, max-content);
-  grid-template-columns: min-content 1fr;
-
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
   min-width: 0;
+  overflow: hidden;
 
-  &-footer {
-    grid-column: 2 / 4;
-    border-top: .2rem solid variables.$color-tertiary;
-    display: flex;
-    justify-content: space-between;
-    overflow-y: hidden;
-    outline:none;
+  &--with-saved {
+    grid-template-rows: auto minmax(0, 1fr) auto;
   }
+
+  @media (min-width: 900px) {
+    &--with-saved {
+      grid-template-columns: 22rem minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+  }
+}
+
+.tray {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 102, 0, 0.07) 0%, var(--bg-canvas) 72%);
+}
+
+.tray-empty {
+  color: var(--text-muted);
+  font-size: clamp(1.4rem, 1.2rem + 0.5cqi, 1.8rem);
+  font-weight: 400;
+  text-align: center;
+  padding: 2rem;
+}
+
+.control-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem clamp(1.2rem, 3vw, 2.8rem);
+  padding: 1rem clamp(1rem, 3vw, 2.4rem);
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+
+  @media (min-width: 760px) {
+    justify-content: space-between;
+  }
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
 }

@@ -1,67 +1,95 @@
 @use "../abstracts/variables";
 
 .dice {
-  display: flex;
-  height: auto;
-  list-style: none;
-  text-align: center;
-  justify-content: flex-start;
-  grid-column: 2 / 4;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1.4vw, 1.2rem);
+  align-items: center;
+  justify-items: center;
+  max-width: 100%;
 
   &-item {
-    background: transparent;
-    border: none;
+    --die-fill: var(--bg-raised);
+    --die-stroke: var(--border-strong);
+    --die-facet: rgba(255, 102, 0, 0.22);
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(4.2rem, 11vw, 5.8rem);
+    aspect-ratio: 1;
     padding: 0;
     margin: 0;
-	  box-shadow: none;
-    display: block;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
     cursor: pointer;
-    height: 5rem;
-
-    transition: transform .2s;
-    position: relative;
-
-    animation: .5s linear 0s 1 flyInLeft;
-
     user-select: none;
-    &:focus,
+    transition: transform 0.15s ease;
+
     &:hover {
-      outline: none;
-      transform: scale(1.1);
+      --die-fill: var(--bg-interactive);
+      --die-stroke: var(--accent);
+      --die-facet: rgba(255, 122, 31, 0.35);
+      transform: translateY(-2px);
     }
 
     &:active {
-      transform: scale(1.05);
+      transform: scale(0.95);
+    }
+
+    &--selected {
+      --die-fill: rgba(255, 102, 0, 0.16);
+      --die-stroke: var(--accent);
+      --die-facet: rgba(255, 122, 31, 0.4);
     }
   }
 
-  &-image {
+  &-shape {
+    grid-area: 1 / 1;
+    width: 100%;
     height: 100%;
+    display: block;
   }
 
   &-text {
-      z-index: 10;
-      position: absolute;
-      font-weight: 700;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      color: variables.$color-light;
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 1;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    pointer-events: none;
 
-      &--d4{
-        top: 60%;
-      }
+    &--d4 {
+      transform: translateY(18%);
+    }
   }
 
   &-badge {
     position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 11;
-    border-radius: 50%;
-    line-height: 1.8rem;
-    width: 1.8rem;
-    color: variables.$color-light;
-    background-color: variables.$color-tertiary;
+    top: -0.25rem;
+    right: -0.25rem;
+    z-index: 2;
+    min-width: 1.9rem;
+    height: 1.9rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--bg-canvas);
+    background-color: var(--accent);
+    color: var(--bg-canvas);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.7rem;
+    text-align: center;
+  }
+}
+
+@media (forced-colors: active) {
+  .dice-item {
+    --die-fill: Canvas;
+    --die-stroke: ButtonText;
+    --die-facet: ButtonText;
   }
 }

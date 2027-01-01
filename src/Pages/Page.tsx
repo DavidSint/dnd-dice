@@ -63,7 +63,6 @@ export default function Page(): ReactElement {
       setRolls(latestRoll.roll);
       setMod(latestRoll.mod);
       let interval: ReturnType<typeof setInterval> | undefined;
-      // If the roll contains a natural max roll, show confetti on the page!
       if (latestRoll.roll.filter((roll) => roll.d === roll.value).length > 0) {
         const duration = 1 * 1000;
         const animationEnd = Date.now() + duration;
@@ -119,33 +118,44 @@ export default function Page(): ReactElement {
     }
   }, [gameId, setInGame]);
 
+  const hasSavedRolls = Boolean(inGame && savedRolls.length > 0);
+
   return (
     <>
       <Header rollHistory={rollHistory} />
       <ProtocolStatusBanner />
 
-      <div className="container">
-        <main className="main">
-          <div className="filterScroller">
+      <main className={`workspace ${hasSavedRolls ? "workspace--with-saved" : ""}`}>
+        {hasSavedRolls && (
+          <aside className="filterScroller" aria-label="Saved rolls">
             <div className="filterScroller-container">
-              {inGame &&
-                savedRolls.map((savedRoll: SavedRoll) => <SavedRollButton key={savedRoll.id} savedRoll={savedRoll} />)}
-            </div>
-          </div>
-          <div className="diceTotal">{rolls && <DiceTotal />}</div>
-          <div className="diceGrid">{rolls && <DiceRoll />}</div>
-          <div className="main-footer" tabIndex={-1}>
-            <div className="dice">
-              {dice.map((die) => (
-                <Dice key={`D${die}`} die={die} />
+              {savedRolls.map((savedRoll: SavedRoll) => (
+                <SavedRollButton key={savedRoll.id} savedRoll={savedRoll} />
               ))}
             </div>
-            <div style={{ height: "10px" }}>{inGame && <ModButton />}</div>
-            <div style={{ height: "10px" }}>{plannedDice.length > 0 && <RollButton />}</div>
-            <div style={{ height: "10px" }}>{inGame && <SaveButton />}</div>
+          </aside>
+        )}
+
+        <section className="tray" aria-label="Dice tray">
+          <div className="diceTotal">{rolls && <DiceTotal />}</div>
+          <div className="diceGrid">
+            {rolls.length > 0 ? <DiceRoll /> : <p className="tray-empty">Select dice below to roll</p>}
           </div>
-        </main>
-      </div>
+        </section>
+
+        <section className="control-dock" aria-label="Dice controls">
+          <div className="dice">
+            {dice.map((die) => (
+              <Dice key={`D${die}`} die={die} />
+            ))}
+          </div>
+          <div className="action-bar">
+            {inGame && <ModButton />}
+            {plannedDice.length > 0 && <RollButton />}
+            {inGame && <SaveButton />}
+          </div>
+        </section>
+      </main>
     </>
   );
 }

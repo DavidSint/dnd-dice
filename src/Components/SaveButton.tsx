@@ -12,7 +12,7 @@ function SaveButton(): ReactElement | null {
   return (
     <button
       type="button"
-      className="save"
+      className="btn btn--secondary save"
       tabIndex={0}
       data-testid="save"
       onClick={() => {
