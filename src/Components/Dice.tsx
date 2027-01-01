@@ -1,7 +1,7 @@
 import { useAtom, useAtomValue } from "jotai";
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 import { inGameAtom, plannedDiceAtom } from "../atoms";
-import { PlannedDie } from "../common/types";
+import type { PlannedDie } from "../common/types";
 
 function Dice({ die }: { die: number }): ReactElement {
   const inGame = useAtomValue(inGameAtom);

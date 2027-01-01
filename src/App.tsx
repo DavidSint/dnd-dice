@@ -1,4 +1,4 @@
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { Footer } from "./Components";
 import { LoadGamePage, Page } from "./Pages";

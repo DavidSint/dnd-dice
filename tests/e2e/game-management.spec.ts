@@ -1,7 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { joinGame } from "../utils";
-
-const BASE_URL = `http://localhost:${process.env.PORT}`;
+import { BASE_URL, joinGame } from "../utils";
 
 test.describe("Game Management", () => {
   test("should allow a user to join a game", async ({ page }) => {
@@ -54,7 +52,7 @@ test.describe("Game Management", () => {
       return dialog.accept("Name");
     });
 
-    expect(page.getByTestId("change-name")).toHaveText("Anon");
+    await expect(page.getByTestId("change-name")).toHaveText("Anon");
     await page.getByTestId("change-name").click();
     await expect(page.getByTestId("change-name")).toHaveText("Name");
 

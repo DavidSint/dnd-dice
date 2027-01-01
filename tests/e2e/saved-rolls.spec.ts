@@ -1,14 +1,23 @@
-import { expect, test } from '@playwright/test';
-import { deleteSavedRoll, deselectDice, getRollTotal, getSavedRolls, joinGame, rollSavedRoll, saveCurrentRoll, selectDice } from '../utils';
+import { expect, test } from "@playwright/test";
+import {
+  deleteSavedRoll,
+  deselectDice,
+  getRollTotal,
+  getSavedRolls,
+  joinGame,
+  rollSavedRoll,
+  saveCurrentRoll,
+  selectDice,
+} from "../utils";
 
-test.describe('Saved Rolls', () => {
+test.describe("Saved Rolls", () => {
   test.beforeEach(async ({ page }) => {
     await joinGame(page);
   });
 
-  test('should allow saving a roll configuration and rolling it', async ({ page }) => {
-    const diceToSave = ['D20', 'D6'];
-    const saveName = 'Attack Roll';
+  test("should allow saving a roll configuration and rolling it", async ({ page }) => {
+    const diceToSave = ["D20", "D6"];
+    const saveName = "Attack Roll";
 
     await selectDice(page, diceToSave);
     await saveCurrentRoll(page, saveName);
@@ -23,11 +32,11 @@ test.describe('Saved Rolls', () => {
     expect(total).toBeLessThanOrEqual(20 + 6);
   });
 
-  test('should allow saving multiple rolls and deleting them', async ({ page }) => {
-    const saveName1 = 'Fireball Dmg';
-    const dice1 = ['D6', 'D6', 'D6', 'D6', 'D6', 'D6', 'D6', 'D6'];
-    const saveName2 = 'Sneak Attack';
-    const dice2 = ['D20', 'D6', 'D6'];
+  test("should allow saving multiple rolls and deleting them", async ({ page }) => {
+    const saveName1 = "Fireball Dmg";
+    const dice1 = ["D6", "D6", "D6", "D6", "D6", "D6", "D6", "D6"];
+    const saveName2 = "Sneak Attack";
+    const dice2 = ["D20", "D6", "D6"];
 
     // Save first roll
     await selectDice(page, dice1);
@@ -66,7 +75,7 @@ test.describe('Saved Rolls', () => {
     expect(await getSavedRolls(page)).toHaveLength(0);
   });
 
-  test('should not allow saving a roll without selecting dice', async ({ page }) => {
-    await expect(page.getByTestId('save')).not.toBeVisible();
+  test("should not allow saving a roll without selecting dice", async ({ page }) => {
+    await expect(page.getByTestId("save")).not.toBeVisible();
   });
 });
