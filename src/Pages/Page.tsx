@@ -1,19 +1,19 @@
 import confetti from "canvas-confetti";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { type ReactElement, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   inGameAtom,
   latestRollAtom,
   modAtom,
-  myNameAtom,
   plannedDiceAtom,
+  rollProtocolStatusAtom,
   rollsAtom,
   savedRollsAtom,
-  socketAtom,
 } from "../atoms";
 import { Dice, DiceRoll, DiceTotal, Header, ModButton, RollButton, SaveButton, SavedRollButton } from "../Components";
 import type { ReceivedRoll, SavedRoll } from "../common/types";
+import { useP2PDiceRoom } from "../hooks/useP2PDiceRoom";
 
 const dice = [4, 6, 8, 10, 12, 20, 100];
 
@@ -21,55 +21,47 @@ function randomInRange(min: number, max: number) {
   return Math.random() * (max - min) + min;
 }
 
-// TODO: Create a dedicated useSocketHandler hook to manage socket logic
-function SocketHandler() {
-  const socket = useAtomValue(socketAtom);
-  const inGame = useAtomValue(inGameAtom);
-  const myName = useAtomValue(myNameAtom);
-  const setLatestRoll = useSetAtom(latestRollAtom);
-  const setRolls = useSetAtom(rollsAtom);
+function ProtocolStatusBanner(): ReactElement | null {
+  const [status, setStatus] = useAtom(rollProtocolStatusAtom);
 
-  useEffect(() => {
-    if (!socket || !inGame || !myName) return;
+  if (status.state === "idle") {
+    return null;
+  }
 
-    const handleConnect = () => {
-      socket.emit("join game", { game: inGame, myName });
-    };
+  if (status.state === "committing") {
+    return (
+      <div className="protocol-banner protocol-banner--info" data-testid="protocol-status" role="status">
+        Collecting peer commitments for {status.rollerName}&apos;s roll...
+      </div>
+    );
+  }
 
-    socket.emit("join game", { game: inGame, myName });
-    socket.on("connect", handleConnect);
+  if (status.state === "revealing") {
+    return (
+      <div className="protocol-banner protocol-banner--info" data-testid="protocol-status" role="status">
+        Verifying reveals from {status.participantCount} peers...
+      </div>
+    );
+  }
 
-    return () => {
-      socket.emit("leave game", { game: inGame, myName });
-      socket.off("connect", handleConnect);
-      setRolls([]);
-    };
-  }, [socket, inGame, myName, setRolls]);
-
-  useEffect(() => {
-    if (!socket) return;
-
-    const handleReceiveRoll = (payload: ReceivedRoll) => {
-      /*
-        DO NOT PUT OTHER CODE IN HERE.
-        IF YOU WANT TO DO ACTIONS ON A NEW
-        ROLL PUT THE LOGIC IN A USE EFFECT
-        ON LATEST ROLE BELOW
-      */
-      setLatestRoll(payload);
-    };
-
-    socket.on("receive roll", handleReceiveRoll);
-
-    return () => {
-      socket.off("receive roll", handleReceiveRoll);
-    };
-  }, [socket, setLatestRoll]);
-
-  return null;
+  return (
+    <div className="protocol-banner protocol-banner--error" data-testid="protocol-status" role="alert">
+      <span>{status.message}</span>
+      <button
+        type="button"
+        className="protocol-banner-dismiss"
+        data-testid="dismiss-protocol-error"
+        onClick={() => setStatus({ state: "idle" })}
+      >
+        Dismiss
+      </button>
+    </div>
+  );
 }
 
 export default function Page(): ReactElement {
+  useP2PDiceRoom();
+
   const inGame = useAtomValue(inGameAtom);
   const savedRolls = useAtomValue(savedRollsAtom);
   const rolls = useAtomValue(rollsAtom);
@@ -145,8 +137,8 @@ export default function Page(): ReactElement {
 
   return (
     <>
-      <SocketHandler />
       <Header rollHistory={rollHistory} />
+      <ProtocolStatusBanner />
 
       <div className="container">
         <main className="main">

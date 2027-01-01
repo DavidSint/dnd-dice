@@ -1,6 +1,7 @@
 import { useAtom, useAtomValue } from "jotai";
 import type { ReactElement } from "react";
-import { inGameAtom, myNameAtom } from "../atoms";
+import { useParams } from "react-router-dom";
+import { connectedPeersAtom, inGameAtom, myNameAtom } from "../atoms";
 import type { ReceivedRoll } from "../common/types";
 import { promptForName } from "../utils/helpers";
 
@@ -20,13 +21,21 @@ function showHistory(history: ReceivedRoll[]) {
 function Header({ rollHistory }: { rollHistory: ReceivedRoll[] }): ReactElement {
   const [myName, setMyName] = useAtom(myNameAtom);
   const inGame = useAtomValue(inGameAtom);
+  const { gameId } = useParams();
+  const activeGame = gameId ?? inGame;
+  const connectedPeers = useAtomValue(connectedPeersAtom);
+
+  const peerTooltip =
+    connectedPeers.length > 0
+      ? `Connected peers: ${connectedPeers.map((peer) => peer.name).join(", ")}`
+      : "Solo (waiting for peers)";
 
   async function handleShare() {
     if (navigator.share) {
       try {
         await navigator.share({
           title: "D&D Dice",
-          url: `${window.location.origin}/${inGame}`,
+          url: `${window.location.origin}/${activeGame}`,
         });
         alert("Link sent!");
       } catch (err) {
@@ -34,7 +43,7 @@ function Header({ rollHistory }: { rollHistory: ReceivedRoll[] }): ReactElement 
       }
     } else {
       try {
-        await navigator.clipboard.writeText(`${window.location.origin}/${inGame}`);
+        await navigator.clipboard.writeText(`${window.location.origin}/${activeGame}`);
         alert("Link copied to clipboard");
       } catch (err) {
         alert(`Failed to share or copy! ${err}`);
@@ -48,9 +57,14 @@ function Header({ rollHistory }: { rollHistory: ReceivedRoll[] }): ReactElement 
       <h1 className="header-text h1" data-testid="heading">
         D&amp;D
         <span className="highlight">Dice</span>
-        {inGame ? ` - ${inGame}` : ""}
+        {activeGame ? ` - ${activeGame}` : ""}
       </h1>
-      <div style={{ display: "flex" }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        {activeGame && (
+          <span className="peer-badge" data-testid="peer-count" title={peerTooltip}>
+            {connectedPeers.length + 1} online
+          </span>
+        )}
         <button
           type="button"
           data-testid="change-name"
@@ -67,15 +81,15 @@ function Header({ rollHistory }: { rollHistory: ReceivedRoll[] }): ReactElement 
         <button type="button" data-testid="roll-history" onClick={() => alert(showHistory(rollHistory))}>
           Roll History
         </button>
-        {inGame && (
+        {activeGame && (
           <button type="button" data-testid="share-link" style={{ padding: "0rem 0.5rem" }} onClick={handleShare}>
             🔗
           </button>
         )}
         <a href="/" style={{ textDecoration: "none" }}>
           <button type="button" data-testid="leave-game">
-            {inGame && `Leave ${inGame}`}
-            {!inGame && "Enter Game"}
+            {activeGame && `Leave ${activeGame}`}
+            {!activeGame && "Enter Game"}
           </button>
         </a>
       </div>

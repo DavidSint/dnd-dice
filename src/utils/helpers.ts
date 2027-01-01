@@ -1,4 +1,4 @@
-import type { Socket } from "socket.io-client";
+import type { RollExecutor } from "../atoms";
 import type { PlannedDie, SavedRoll } from "../common/types";
 
 export function promptForName(currentName: string): string | null {
@@ -9,32 +9,17 @@ export function promptForName(currentName: string): string | null {
   return null;
 }
 
-interface NewRollArgs {
-  socket: Socket;
-  dice: number[];
-  modifier: number;
-  inGame: string;
-  myName: string;
-}
-export function emitNewRoll({ socket, dice, modifier, inGame, myName }: NewRollArgs): void {
-  socket.emit("new roll", {
-    game: inGame,
-    name: myName,
-    dice,
-    mod: modifier,
-  });
-}
-
 interface RollPlannedDiceArgs {
-  socket: Socket;
+  rollExecutor: RollExecutor | null;
   plannedDice: PlannedDie[];
   mod: number;
-  inGame: string;
-  myName: string;
 }
-export function rollPlannedDice({ socket, plannedDice, mod, inGame, myName }: RollPlannedDiceArgs): void {
+export function rollPlannedDice({ rollExecutor, plannedDice, mod }: RollPlannedDiceArgs): void {
+  if (!rollExecutor) {
+    return;
+  }
   const dice = plannedDice.flatMap((die) => [...Array(die.count)].map(() => die.d));
-  emitNewRoll({ socket, dice, modifier: mod, inGame, myName });
+  void rollExecutor(dice, mod);
 }
 
 interface FilterSavedRollsArgs {

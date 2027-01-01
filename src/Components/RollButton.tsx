@@ -1,14 +1,12 @@
 import { useAtomValue } from "jotai";
 import type { ReactElement } from "react";
-import { inGameAtom, myModAtom, myNameAtom, plannedDiceAtom, socketAtom } from "../atoms";
+import { myModAtom, plannedDiceAtom, rollExecutorAtom } from "../atoms";
 import { rollPlannedDice } from "../utils/helpers";
 
 export default function RollButton(): ReactElement {
   const plannedDice = useAtomValue(plannedDiceAtom);
   const myMod = useAtomValue(myModAtom);
-  const myName = useAtomValue(myNameAtom);
-  const inGame = useAtomValue(inGameAtom);
-  const socket = useAtomValue(socketAtom);
+  const rollExecutor = useAtomValue(rollExecutorAtom);
 
   return (
     <button
@@ -16,13 +14,12 @@ export default function RollButton(): ReactElement {
       className="roll"
       tabIndex={0}
       data-testid="roll"
+      disabled={!rollExecutor}
       onClick={() => {
         rollPlannedDice({
-          socket,
+          rollExecutor,
           plannedDice,
           mod: myMod,
-          inGame,
-          myName,
         });
       }}
     >

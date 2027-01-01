@@ -1,0 +1,44 @@
+@use "../abstracts/variables";
+
+.peer-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  margin-right: 0.6rem;
+  border: 1px solid variables.$color-tertiary;
+  border-radius: 999px;
+  background-color: rgba(variables.$color-primary, 0.14);
+  color: variables.$color-light;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
+.protocol-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 0.6rem 1.4rem;
+  font-size: 1.35rem;
+  color: variables.$color-light;
+  border-bottom: 1px solid variables.$color-tertiary;
+
+  &--info {
+    background-color: rgba(variables.$color-secondary, 0.25);
+  }
+
+  &--error {
+    background-color: rgba(#b91c1c, 0.85);
+    border-bottom-color: #ef4444;
+  }
+
+  &-dismiss {
+    padding: 0.2rem 0.8rem;
+    font-size: 1.2rem;
+    border: 1px solid variables.$color-light;
+    border-radius: 0.3rem;
+    background: transparent;
+    color: variables.$color-light;
+    cursor: pointer;
+  }
+}

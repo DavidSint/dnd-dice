@@ -73,8 +73,10 @@ export async function resetModifier(page: Page) {
 }
 
 export async function getRollTotal(page: Page): Promise<number> {
-  const totalText = (await page.getByTestId("roll-result-total").textContent()) ?? "";
-  const match = totalText.match(/Total:(\d+)/);
+  const totalLocator = page.getByTestId("roll-result-total");
+  await totalLocator.filter({ hasText: /Total:-?\d+/ }).waitFor();
+  const totalText = (await totalLocator.textContent()) ?? "";
+  const match = totalText.match(/Total:(-?\d+)/);
 
   return parseInt(match?.[1] || "0", 10);
 }
