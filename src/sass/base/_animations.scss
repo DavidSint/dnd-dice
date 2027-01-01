@@ -9,17 +9,48 @@
   }
 }
 
-@keyframes dieSettle {
+@keyframes dieRoll {
   0% {
     opacity: 0;
-    transform: translateY(-1.6rem) scale(0.84) rotate(-8deg);
+    transform: translateY(-14vh) scale(0.55) rotateX(220deg) rotateY(-180deg) rotateZ(-90deg);
   }
-  65% {
+  45% {
     opacity: 1;
-    transform: translateY(0.2rem) scale(1.03) rotate(2deg);
+    transform: translateY(0.8rem) scale(1.08) rotateX(40deg) rotateY(30deg) rotateZ(14deg);
+  }
+  72% {
+    transform: translateY(-0.6rem) scale(0.97) rotateX(-12deg) rotateY(-10deg) rotateZ(-6deg);
+  }
+  88% {
+    transform: translateY(0.2rem) scale(1.02) rotateX(4deg) rotateY(3deg) rotateZ(2deg);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1) rotate(0deg);
+    transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+}
+
+@keyframes resultPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes maxGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 1.4rem rgba(255, 102, 0, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 2.6rem rgba(255, 122, 31, 0.85));
   }
 }
