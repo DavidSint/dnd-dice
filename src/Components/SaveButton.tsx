@@ -1,13 +1,13 @@
 import { useAtom, useAtomValue } from "jotai";
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 import { myModAtom, plannedDiceAtom, savedRollsAtom } from "../atoms";
 
-function SaveButton(): ReactElement {
+function SaveButton(): ReactElement | null {
   const myMod = useAtomValue(myModAtom);
   const dice = useAtomValue(plannedDiceAtom);
   const [savedRolls, setSavedRolls] = useAtom(savedRollsAtom);
   if (dice.length <= 0) {
-    return <></>;
+    return null;
   }
   return (
     <button
@@ -19,7 +19,7 @@ function SaveButton(): ReactElement {
         const saveName = prompt("Please enter a name for this type of roll");
         if (saveName) {
           const newSavedRoll = {
-            id: `${saveName}@${new Date().getTime()}`,
+            id: `${saveName}@${Date.now()}`,
             name: saveName,
             mod: myMod || 0,
             dice: dice ? dice.flatMap((die) => [...Array(die.count)].map(() => die.d)) : [],

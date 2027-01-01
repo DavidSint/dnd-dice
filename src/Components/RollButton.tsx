@@ -1,5 +1,5 @@
-import { useAtomValue, useSetAtom } from "jotai";
-import { ReactElement } from "react";
+import { useAtomValue } from "jotai";
+import type { ReactElement } from "react";
 import { inGameAtom, myModAtom, myNameAtom, plannedDiceAtom, socketAtom } from "../atoms";
 import { rollPlannedDice } from "../utils/helpers";
 
@@ -9,7 +9,6 @@ export default function RollButton(): ReactElement {
   const myName = useAtomValue(myNameAtom);
   const inGame = useAtomValue(inGameAtom);
   const socket = useAtomValue(socketAtom);
-  const setPlannedDice = useSetAtom(plannedDiceAtom);
 
   return (
     <button

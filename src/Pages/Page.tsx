@@ -1,20 +1,19 @@
 import confetti from "canvas-confetti";
 import { useAtomValue, useSetAtom } from "jotai";
-import { ReactElement, useEffect, useState } from "react";
+import { type ReactElement, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   inGameAtom,
   latestRollAtom,
   modAtom,
   myNameAtom,
-  nameAtom,
   plannedDiceAtom,
   rollsAtom,
   savedRollsAtom,
   socketAtom,
 } from "../atoms";
 import { Dice, DiceRoll, DiceTotal, Header, ModButton, RollButton, SaveButton, SavedRollButton } from "../Components";
-import { ReceivedRoll, SavedRoll } from "../common/types";
+import type { ReceivedRoll, SavedRoll } from "../common/types";
 
 const dice = [4, 6, 8, 10, 12, 20, 100];
 
@@ -79,7 +78,6 @@ export default function Page(): ReactElement {
 
   const setRolls = useSetAtom(rollsAtom);
   const setMod = useSetAtom(modAtom);
-  const setName = useSetAtom(nameAtom);
   const setInGame = useSetAtom(inGameAtom);
 
   const [rollHistory, setRollHistory] = useState<ReceivedRoll[]>([]);
@@ -88,7 +86,7 @@ export default function Page(): ReactElement {
     if (latestRoll !== null) {
       setRolls(latestRoll.roll);
       setMod(latestRoll.mod);
-      setName(latestRoll.name);
+      let interval: ReturnType<typeof setInterval> | undefined;
       // If the roll contains a natural max roll, show confetti on the page!
       if (latestRoll.roll.filter((roll) => roll.d === roll.value).length > 0) {
         const duration = 1 * 1000;
@@ -100,7 +98,7 @@ export default function Page(): ReactElement {
           zIndex: 0,
         };
 
-        const interval: ReturnType<typeof setInterval> = setInterval(() => {
+        interval = setInterval(() => {
           const timeLeft = animationEnd - Date.now();
 
           if (timeLeft <= 0) {
@@ -127,16 +125,14 @@ export default function Page(): ReactElement {
           });
         }, 250);
       }
-      if (rollHistory.length > 9) {
-        rollHistory.length = 9;
-      }
-      const newHistory = [latestRoll, ...rollHistory];
-      if (newHistory.length > 10) {
-        newHistory.length = 10;
-      }
-      setRollHistory(newHistory);
+      setRollHistory((prev) => [latestRoll, ...prev].slice(0, 10));
+      return () => {
+        if (interval) {
+          clearInterval(interval);
+        }
+      };
     }
-  }, [latestRoll]);
+  }, [latestRoll, setRolls, setMod]);
 
   const { gameId } = useParams();
 

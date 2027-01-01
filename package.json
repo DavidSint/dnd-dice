@@ -16,6 +16,8 @@
     "test:e2e": "playwright test",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "typecheck": "tsc && tsc -p tsconfig.tests.json",
+    "lint": "biome check .",
     "lint:fix": "biome check --write ."
   },
   "dependencies": {

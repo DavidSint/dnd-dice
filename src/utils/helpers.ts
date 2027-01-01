@@ -1,5 +1,5 @@
-import { Socket } from "socket.io-client";
-import { PlannedDie, SavedRoll } from "../common/types";
+import type { Socket } from "socket.io-client";
+import type { PlannedDie, SavedRoll } from "../common/types";
 
 export function promptForName(currentName: string): string | null {
   const name = prompt("Please enter your character name", currentName || "Anon");

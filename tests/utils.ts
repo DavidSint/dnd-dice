@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
-export const BASE_URL = `http://localhost:${process.env.PORT}`;
+export const BASE_URL = `http://localhost:${process.env.PORT || 3000}`;
 
 export async function changeName(page: Page, name: string) {
   page.on("dialog", (dialog) => {
@@ -37,7 +37,7 @@ export async function saveCurrentRoll(page: Page, saveName: string) {
       return dialog.accept(saveName);
     }
   });
-  await page.getByTestId('save').click();
+  await page.getByTestId("save").click();
   page.removeAllListeners("dialog");
 }
 
@@ -50,13 +50,13 @@ export async function deleteSavedRoll(page: Page, saveName: string) {
 }
 
 export async function getSavedRolls(page: Page): Promise<string[]> {
-  const savedRollLocators = await page.locator('.filterScroller-item').all();
-  const savedRolls = savedRollLocators.map(locator => locator.textContent()).filter(x => x !== null);
-  return Promise.all(savedRolls);
+  const savedRollLocators = await page.locator(".filterScroller-item").all();
+  const texts = await Promise.all(savedRollLocators.map((locator) => locator.textContent()));
+  return texts.filter((text): text is string => text !== null);
 }
 
 export async function getCurrentModifier(page: Page) {
-  return page.getByTestId('mod').innerText();
+  return page.getByTestId("mod").innerText();
 }
 
 export async function setModifier(page: Page, modValue: number) {
@@ -65,32 +65,30 @@ export async function setModifier(page: Page, modValue: number) {
       return dialog.accept(String(modValue));
     }
   });
-  await page.getByTestId('mod').click();
+  await page.getByTestId("mod").click();
 }
 
 export async function resetModifier(page: Page) {
-  await page.getByTestId('mod').click({ button: 'right' });
+  await page.getByTestId("mod").click({ button: "right" });
 }
 
 export async function getRollTotal(page: Page): Promise<number> {
-  const totalText = await page.getByTestId('roll-result-total').textContent() ?? "";
+  const totalText = (await page.getByTestId("roll-result-total").textContent()) ?? "";
   const match = totalText.match(/Total:(\d+)/);
 
-  return parseInt(match?.[1] || '0', 10);
+  return parseInt(match?.[1] || "0", 10);
 }
 
 export async function getRollHistory(page: Page): Promise<string | null> {
   let message: string | null = null;
   page.on("dialog", (dialog) => {
-    if(dialog.type() === "alert") {
-      message = dialog.message()
+    if (dialog.type() === "alert") {
+      message = dialog.message();
     }
     return dialog.dismiss();
   });
 
   await page.getByTestId("roll-history").click();
   page.removeAllListeners("dialog");
-  return message
+  return message;
 }
-
-

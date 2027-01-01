@@ -1,7 +1,7 @@
 import { useAtom, useAtomValue } from "jotai";
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 import { inGameAtom, myNameAtom } from "../atoms";
-import { ReceivedRoll } from "../common/types";
+import type { ReceivedRoll } from "../common/types";
 import { promptForName } from "../utils/helpers";
 
 function showHistory(history: ReceivedRoll[]) {

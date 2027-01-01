@@ -1,5 +1,5 @@
 import { useAtom } from "jotai";
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 import { myModAtom } from "../atoms";
 
 function ModButton(): ReactElement {
@@ -16,8 +16,11 @@ function ModButton(): ReactElement {
       data-testid="mod"
       onClick={() => {
         const modifier = prompt("Please enter a modifier");
-        if (modifier) {
-          setMyMod(parseInt(modifier, 10));
+        if (modifier !== null) {
+          const parsed = Number.parseInt(modifier, 10);
+          if (!Number.isNaN(parsed)) {
+            setMyMod(parsed);
+          }
         }
       }}
     >

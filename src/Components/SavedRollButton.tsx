@@ -1,7 +1,7 @@
 import { useAtomValue, useSetAtom } from "jotai";
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 import { inGameAtom, myNameAtom, savedRollsAtom, socketAtom } from "../atoms";
-import { SavedRoll } from "../common/types";
+import type { SavedRoll } from "../common/types";
 import { emitNewRoll, filterSavedRolls } from "../utils/helpers";
 
 function SavedRollButton({ savedRoll }: { savedRoll: SavedRoll }): ReactElement {

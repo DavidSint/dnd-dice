@@ -1,5 +1,5 @@
 import { useAtomValue } from "jotai";
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 import { rollsAtom } from "../atoms";
 
 function DiceRoll(): ReactElement {
