@@ -3,14 +3,24 @@
 .peer-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.9rem;
-  margin-right: 0.6rem;
-  border: 1px solid variables.$color-tertiary;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background-color: rgba(variables.$color-primary, 0.14);
-  color: variables.$color-light;
-  font-size: 1.2rem;
+  background-color: var(--accent-subtle);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
   white-space: nowrap;
+
+  &-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
 }
 
 .protocol-banner {
@@ -24,25 +34,31 @@
   justify-content: center;
   gap: 1.2rem;
   max-width: min(90vw, 60rem);
-  padding: 0.7rem 1.4rem;
-  border-radius: 0.6rem;
-  box-shadow: 0 0.6rem 2rem rgba(0, 0, 0, 0.45);
+  padding: 0.75rem 1.4rem;
+  border-radius: 0.7rem;
+  box-shadow: 0 0.6rem 2rem rgba(0, 0, 0, 0.55);
   font-size: 1.35rem;
-  color: variables.$color-light;
+  color: var(--text-primary);
 
   &--error {
-    background-color: rgba(#b91c1c, 0.95);
-    border: 1px solid #ef4444;
+    background-color: var(--bg-raised);
+    border: 1px solid var(--accent);
   }
 
   &-dismiss {
-    padding: 0.2rem 0.8rem;
+    padding: 0.25rem 0.9rem;
     font-size: 1.2rem;
-    border: 1px solid variables.$color-light;
-    border-radius: 0.3rem;
-    background: transparent;
-    color: variables.$color-light;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.45rem;
+    background: var(--bg-interactive);
+    color: var(--text-primary);
     cursor: pointer;
     white-space: nowrap;
+
+    &:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-subtle);
+    }
   }
 }

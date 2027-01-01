@@ -7,7 +7,7 @@ function ModButton(): ReactElement {
   return (
     <button
       type="button"
-      className="mod"
+      className="btn btn--secondary mod"
       tabIndex={0}
       onContextMenu={(e) => {
         e.preventDefault();

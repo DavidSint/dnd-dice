@@ -53,24 +53,27 @@ function Header({ rollHistory }: { rollHistory: ReceivedRoll[] }): ReactElement 
 
   return (
     <header className="header">
-      <img src={"/logo192.png"} alt="Dice logo" className="header-logo" />
-      <h1 className="header-text h1" data-testid="heading">
-        D&amp;D
-        <span className="highlight">Dice</span>
-        {activeGame ? ` - ${activeGame}` : ""}
-      </h1>
-      <div style={{ display: "flex", alignItems: "center" }}>
+      <div className="header-brand">
+        <img src="/logo192.png" alt="Dice logo" className="header-logo" />
+        <h1 className="header-text h1" data-testid="heading">
+          D&amp;D
+          <span className="highlight">Dice</span>
+          {activeGame ? ` - ${activeGame}` : ""}
+        </h1>
+      </div>
+      <div className="header-actions">
         {activeGame && (
           <span className="peer-badge" data-testid="peer-count" title={peerTooltip}>
+            <span className="peer-badge-dot" aria-hidden="true" />
             {connectedPeers.length + 1} online
           </span>
         )}
         <button
           type="button"
+          className="btn btn--subtle"
           data-testid="change-name"
           onClick={() => {
-            let newName: string | null = myName;
-            newName = promptForName(myName) ?? myName;
+            const newName = promptForName(myName) ?? myName;
             if (newName !== null) {
               setMyName(newName);
             }
@@ -78,16 +81,27 @@ function Header({ rollHistory }: { rollHistory: ReceivedRoll[] }): ReactElement 
         >
           {myName}
         </button>
-        <button type="button" data-testid="roll-history" onClick={() => alert(showHistory(rollHistory))}>
+        <button
+          type="button"
+          className="btn btn--subtle"
+          data-testid="roll-history"
+          onClick={() => alert(showHistory(rollHistory))}
+        >
           Roll History
         </button>
         {activeGame && (
-          <button type="button" data-testid="share-link" style={{ padding: "0rem 0.5rem" }} onClick={handleShare}>
+          <button
+            type="button"
+            className="btn btn--subtle btn--icon"
+            data-testid="share-link"
+            aria-label="Share room link"
+            onClick={handleShare}
+          >
             🔗
           </button>
         )}
-        <a href="/" style={{ textDecoration: "none" }}>
-          <button type="button" data-testid="leave-game">
+        <a href="/" className="header-leave-link">
+          <button type="button" className="btn btn--ghost" data-testid="leave-game">
             {activeGame && `Leave ${activeGame}`}
             {!activeGame && "Enter Game"}
           </button>

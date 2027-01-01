@@ -1,43 +1,134 @@
 @use "../abstracts/variables";
 
 .diceTotal {
-  grid-column: 2 / 4;
-  color: variables.$color-light;
-  background-color: variables.$color-bg;
-  z-index: 10;
   display: flex;
-  justify-content: space-around;
-  height: 3rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 2rem;
+  min-height: 4.2rem;
+  padding: 0.8rem 1.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: rgba(30, 24, 20, 0.65);
+  color: var(--text-secondary);
+  font-size: clamp(1.35rem, 1.2rem + 0.4cqi, 1.6rem);
+
+  &-meta {
+    color: var(--text-secondary);
+    font-weight: 500;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &-value {
+    color: var(--accent);
+    font-size: clamp(1.6rem, 1.4rem + 0.6cqi, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+
+    &:empty {
+      display: none;
+    }
+  }
 }
 
 .diceGrid {
   display: flex;
-  grid-column: 2 / 4;
-  flex-flow: row wrap;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   align-content: center;
-
+  gap: clamp(1.2rem, 2.6cqi, 2.4rem);
+  padding: clamp(1.4rem, 3.5cqi, 3.2rem);
   overflow-y: auto;
   min-width: 0;
+  min-height: 0;
   width: 100%;
 }
 
 .die {
-  background-color: variables.$color-secondary;
-  padding: 2rem;
-  line-height: 1.1;
-  margin: 1rem;
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: center;
-  color: variables.$color-dark;
+  --die-fill: var(--bg-raised);
+  --die-stroke: var(--accent-muted);
+  --die-facet: rgba(255, 102, 0, 0.22);
 
-  animation: .5s ease-in 0s 1 dieRoll;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(8.2rem, 15cqi, 11.4rem);
+  aspect-ratio: 1;
+  animation: 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 dieSettle;
+  filter: drop-shadow(0 0.6rem 1.4rem rgba(0, 0, 0, 0.45));
+
+  &-shape {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  &-content {
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    pointer-events: none;
+  }
+
+  &-label {
+    font-size: clamp(1rem, 1.4cqi, 1.2rem);
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
 
   &-result {
-    font-size: 3rem;
+    font-size: clamp(2.2rem, 4cqi, 3.2rem);
     font-weight: 800;
+    color: var(--text-primary);
     text-align: center;
-    color: variables.$color-light;
+  }
+
+  &--d4 &-content {
+    transform: translateY(18%);
+  }
+
+  &--max {
+    --die-fill: rgba(255, 102, 0, 0.24);
+    --die-stroke: var(--accent-hover);
+    --die-facet: rgba(255, 122, 31, 0.5);
+    filter: drop-shadow(0 0 1.6rem rgba(255, 102, 0, 0.45));
+
+    .die-label {
+      color: var(--text-secondary);
+    }
+
+    .die-result {
+      color: var(--accent-hover);
+    }
+  }
+
+  &--min {
+    --die-fill: var(--bg-surface);
+    --die-stroke: var(--border-subtle);
+    --die-facet: rgba(203, 184, 169, 0.14);
+
+    .die-result {
+      color: var(--text-secondary);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .die {
+    --die-fill: Canvas;
+    --die-stroke: CanvasText;
+    --die-facet: CanvasText;
+    filter: none;
   }
 }

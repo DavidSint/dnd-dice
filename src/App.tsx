@@ -6,11 +6,13 @@ import { LoadGamePage, Page } from "./Pages";
 function App(): ReactElement {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<LoadGamePage />} />
-        <Route path="/:gameId" element={<Page />} />
-      </Routes>
-      <Footer />
+      <div className="app-shell">
+        <Routes>
+          <Route path="/" element={<LoadGamePage />} />
+          <Route path="/:gameId" element={<Page />} />
+        </Routes>
+        <Footer />
+      </div>
     </Router>
   );
 }

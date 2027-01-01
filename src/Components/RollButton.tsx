@@ -11,7 +11,7 @@ export default function RollButton(): ReactElement {
   return (
     <button
       type="button"
-      className="roll"
+      className="btn btn--primary roll"
       tabIndex={0}
       data-testid="roll"
       disabled={!rollExecutor}

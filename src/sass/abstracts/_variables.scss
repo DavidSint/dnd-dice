@@ -1,11 +1,26 @@
-// COLORS
 $color-primary: #f60;
 $color-secondary: #cc6a29;
 $color-tertiary: #99623d;
 
-$color-bg: #332d29;
-$color-light: #fffcfa;
-$color-dark: #050200;
+$color-bg: #1e1814;
+$color-light: #fffaf5;
+$color-dark: #14100d;
 
-// FONT
 $default-font-size: 1.6rem;
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #14100d;
+  --bg-surface: #1e1814;
+  --bg-raised: #29211b;
+  --bg-interactive: #342921;
+  --accent: #ff6600;
+  --accent-hover: #ff7a1f;
+  --accent-muted: #cc6a29;
+  --accent-subtle: rgba(255, 102, 0, 0.14);
+  --border-subtle: #3d3129;
+  --border-strong: #7a553d;
+  --text-primary: #fffaf5;
+  --text-secondary: #cbb8a9;
+  --text-muted: #a18b7b;
+}

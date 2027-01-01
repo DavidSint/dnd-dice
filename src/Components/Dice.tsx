@@ -2,14 +2,13 @@ import { useAtom, useAtomValue } from "jotai";
 import type { ReactElement } from "react";
 import { inGameAtom, plannedDiceAtom } from "../atoms";
 import type { PlannedDie } from "../common/types";
+import DieShape from "./DieShape";
 
 function Dice({ die }: { die: number }): ReactElement {
   const inGame = useAtomValue(inGameAtom);
   const [prePlannedDice, setPlannedDice] = useAtom(plannedDiceAtom);
 
   function addDie(d: number) {
-    // TODO pass the hook functions in as well and move these functions to above component
-
     const plannedDice = [...prePlannedDice];
     const preExistDieIndex = plannedDice.findIndex((plan) => plan.d === d);
     if (preExistDieIndex === -1) {
@@ -47,23 +46,21 @@ function Dice({ die }: { die: number }): ReactElement {
     <>
       {inGame && (
         <button
-          className="dice-item"
+          className={`dice-item ${dCount > 0 ? "dice-item--selected" : ""}`}
           type="button"
           tabIndex={0}
+          aria-label={`Add D${die} (right-click to remove)`}
           data-testid={`D${die}`}
-          onClick={() => {
-            addDie(die);
-            if (document.activeElement !== null) {
-              (document.activeElement as HTMLElement).blur();
-            }
-          }}
+          onClick={() => addDie(die)}
           onContextMenu={(e) => {
             e.preventDefault();
             removeDie(die);
           }}
         >
-          <img src={`/dice/d${die}.png`} alt={`Roll a d${die}`} className="dice-image" />
-          <p className={`dice-text ${die === 4 && `dice-text--d${die}`}`} aria-hidden="true">{`D${die}`}</p>
+          <DieShape die={die} className="dice-shape" />
+          <span className={`dice-text ${die === 4 ? "dice-text--d4" : ""}`} aria-hidden="true">
+            {`D${die}`}
+          </span>
           {dCount !== 0 && <span className="dice-badge">{dCount}</span>}
         </button>
       )}
